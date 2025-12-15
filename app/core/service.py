@@ -1,12 +1,12 @@
-from dataclasses import dataclass
-
+from dataclasses import dataclass, field
+from app.core.notifier import NotesMailerNotifier
 from app.core.errors import NoteNotFound, ValidationError, StorageUnavailable
 from app.storage.base import Base
 
 @dataclass
 class NotesService:
     repo: Base
-
+    notifier: NotesMailerNotifier = field(default_factory=NotesMailerNotifier)
     def _normalize(self, description: str):
         description = description.strip()
         if not description:
@@ -20,7 +20,9 @@ class NotesService:
     def create(self, description: str):
         description = self._normalize(description)
         try:
-            return self.repo.create(description)
+            note = self.repo.create(description)
+            self.notifier.note_created(note)
+            return note
         except Exception as e:
             self._wrap_storage_error(e)
 
@@ -42,7 +44,9 @@ class NotesService:
     def update(self, note_id: str, description: str):
         description = self._normalize(description)
         try:
-            return self.repo.update_description(note_id, description)
+            note = self.repo.update_description(note_id, description)
+            self.notifier.note_updated(note)
+            return note
         except NoteNotFound:
             raise
         except Exception as exc:
