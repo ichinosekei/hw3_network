@@ -1,6 +1,6 @@
 # HW3 — Service Mesh (Sidecar) + Mailer для Notes
 
-Продолжение HW2
+Продолжение [проекта](https://github.com/ichinosekei/Notes_service)
 - **ещё один микросервис** `mailer` — “отправка заметок по почте”;
 - **service-mesh в формате sidecar proxy**: у каждого сервиса есть свой прокси-контейнер (nginx), который обеспечивает **HTTPS-everywhere**;
 
