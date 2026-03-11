@@ -1,4 +1,4 @@
-# HW3 — Service Mesh (Sidecar) + Mailer для Notes
+# Service Mesh (Sidecar) + Mailer для Notes
 
 Продолжение [проекта](https://github.com/ichinosekei/Notes_service)
 - **ещё один микросервис** `mailer` — “отправка заметок по почте”;
